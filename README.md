@@ -534,7 +534,8 @@ pip install -r requirements.txt
 | Template      | shellcoderunner | Simple shellcode runner using CreateThread |
 |               | spawnandinject  | Spawn process and inject into remote thread |
 |               | processstomp    | Process hollowing via overwriting entrypoint |
-| Resolvers     | static          | Static function resolution |
+| Resolvers     | static          | Static function resolution using .NET P/Invoke |
+|               | dynamic         | Dynamic function resolution using delegates |
 | Wrappers      | main            | Default wrapper |
 | Postprocessor | obfell          | PowerShell obfuscator by @Jael-G |
 |               | junkpile        | PowerShell obfuscator by @bobby-tablez |
