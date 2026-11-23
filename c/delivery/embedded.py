@@ -2,20 +2,18 @@ import random
 import string
 from c.utils.formatters import *
 import subprocess
+from common.utils.argumentparser import ArgumentParser
 
 class embedded:
 
     def __init__(self, shellcode: str | bytes | list[str], arguments: dict) -> None:
         self.name = ''.join(random.SystemRandom().choice(string.ascii_lowercase) for _ in range(16))
         self.type = type(shellcode).__name__
-        self.section = 'rdata'
-        if 'section' in arguments:
-            if arguments['section'] not in ['data', 'rdata', 'text', 'rsrc']:
-                print('Section must be either data, rdata, or text')
-                exit(0)
-            self.section = arguments['section']
-        self.shellcode = globals()[f'{type(shellcode).__name__}_to_c'](shellcode, self.name, self.section != 'data')
-        if self.section == 'rsrc':
+        parser = ArgumentParser(modulename=self.__class__.__name__)
+        parser.add_argument(name='section', default='rdata', help='Location of the shellcode in the executable', choices={'rdata', 'data', 'rsrc', 'text'})
+        self.args = parser.parse_args(arguments)
+        self.shellcode = globals()[f'{type(shellcode).__name__}_to_c'](shellcode, self.name, self.args['section'] != 'data')
+        if self.args['section'] == 'rsrc':
             if self.type == 'list':
                 self.datatype = 'const unsigned char **'
                 self.len = len(shellcode)
@@ -33,12 +31,12 @@ class embedded:
         return []
 
     def compilerOptions(self) -> list[str]:
-        if self.section == 'rsrc':
+        if self.args['section'] == 'rsrc':
             return ['/tmp/resource.o']
         return []
 
     def transformer(self, shellcodestring: str) -> str:
-        if self.section == 'rsrc':
+        if self.args['section'] == 'rsrc':
             return shellcodestring.format(shellcode=f'(const {self.datatype}){self.name}()')
         if self.type == 'list':
             return shellcodestring.format(shellcode=f'(const unsigned char **){self.name}')
@@ -47,12 +45,12 @@ class embedded:
         return shellcodestring.format(shellcode=self.name)
 
     def codeblock(self) -> str:
-        if self.section == 'text':
+        if self.args['section'] == 'text':
             return f"""
 #pragma section(".text${self.name}", read, execute)
 __attribute__((section(".text${self.name}"))) {self.shellcode}
 """
-        elif self.section == 'rsrc':
+        elif self.args['section'] == 'rsrc':
             codeblock = f"""
 {self.datatype} {self.name}(){{
 
@@ -76,7 +74,7 @@ __attribute__((section(".text${self.name}"))) {self.shellcode}
             else: 
                 codeblock += """
     return obfuscated;
-}}
+}
 """
             return codeblock
 
