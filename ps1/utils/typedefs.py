@@ -2,6 +2,7 @@ typedefs = {
     "VirtualAlloc":"IntPtr VirtualAlloc(IntPtr lpAddress, ulong dwSize, uint flAllocationType, uint flProtect);",
     "CreateThread":"IntPtr CreateThread(IntPtr lpThreadAttributes, uint dwStackSize, IntPtr lpStartAddress, IntPtr lpParameter, uint dwCreationFlags, out uint lpThreadId);",
     "WaitForSingleObject":"uint WaitForSingleObject(IntPtr hHandle, uint dwMilliseconds);",
+    "VirtualProtect":"bool VirtualProtect(IntPtr lpAddress, ulong dwSize, uint flNewProtect, out uint lpflOldProtect);",
 }
 
 delegates = {
@@ -12,4 +13,5 @@ delegates = {
     "CloseHandle":"@([IntPtr])",
     "VirtualAlloc":"@([IntPtr], [Int64], [Int32], [Int32]) ([IntPtr])",
     "CreateThread":"@([IntPtr], [Int32], [IntPtr], [IntPtr], [Int32], [UInt32].MakeByRefType()) ([IntPtr])",
+    "VirtualProtectEx":"@([IntPtr], [IntPtr], [Int64], [Int32], [Int32].MakeByRefType()) ([bool])",
 }
