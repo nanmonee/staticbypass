@@ -16,5 +16,7 @@ delegates = {
     "VirtualProtectEx":"@([IntPtr], [IntPtr], [Int64], [Int32], [Int32].MakeByRefType()) ([bool])",
     "ReadProcessMemory":"@([IntPtr], [IntPtr], [Byte[]], [Int], [IntPtr]) ([Bool])",
     "ZwQueryInformationProcess":"@([IntPtr], [Int], [Byte[]], [UInt32], [UInt32]) ([Int])",
-    "ResumeThread":"@([IntPtr]) ([Int32])"
+    "ResumeThread":"@([IntPtr]) ([Int32])",
+    "CreateProcessW":"@([IntPtr], [IntPtr], [IntPtr], [IntPtr], [bool], [Uint32], [IntPtr], [IntPtr], [IntPtr], [IntPtr]) ([Bool])",
+    "RtlZeroMemory":"@([IntPtr], [Int64])"
 }
