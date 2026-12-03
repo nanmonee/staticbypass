@@ -9,7 +9,10 @@ typedefs = {
     "CreateProcessW":"bool CreateProcessW(IntPtr lpApplicationName, IntPtr lpCommandLine, IntPtr lpProcessAttributes, IntPtr lpThreadAttributes, bool bInheritHandles, uint dwCreationFlags, IntPtr lpEnvironment, IntPtr lpCurrentDirectory, IntPtr lpStartupInfo, IntPtr lpProcessInformation);",
     "CreateRemoteThread":"IntPtr CreateRemoteThread(IntPtr hProcess, IntPtr lpThreadAttributes, ulong dwStackSize, IntPtr lpStartAddress, IntPtr lpParameter, uint dwCreationFlags, IntPtr lpThreadId);",
     "RtlZeroMemory":"void RtlZeroMemory(IntPtr Destination, ulong Length);",
-    "CloseHandle":"bool CloseHandle(IntPtr hObject);"
+    "CloseHandle":"bool CloseHandle(IntPtr hObject);",
+    "ReadProcessMemory":"bool ReadProcessMemory(IntPtr hProcess, IntPtr lpBaseAddress, byte[] lpBuffer, ulong nSize, IntPtr lpNumberOfBytesRead);",
+    "ZwQueryInformationProcess":"uint ZwQueryInformationProcess(IntPtr processHandle, uint ProcessInformationClass, byte[] ProcessInformation, ulong ProcessInformationLength, IntPtr ReturnLength);",
+    "ResumeThread":"uint ResumeThread(IntPtr hThread);"
 }
 
 delegates = {
