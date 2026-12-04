@@ -14,23 +14,24 @@ class main:
         return """
 {imports}
 
-public class Class1
+namespace ClassLibrary1
 {{
-
-    {codeblocks}
-
-    static void Main()
+    public class Class1
     {{
-        {template}
-    }}
 
-    public Class1(){{
-        Main();
+        {codeblocks}
+
+        static void Main()
+        {{
+            {template}
+        }}
+
+        public Class1(){{
+            Main();
+        }}
+
     }}
 
 }}
-
-
-
 
 """
