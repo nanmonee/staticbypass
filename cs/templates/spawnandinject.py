@@ -153,7 +153,7 @@ class spawnandinject:
         if self.args['protect'] == 'VirtualProtectEx':
             template += Template("""
             IntPtr oldProtect;
-            {VirtualProtectEx}(hProcess, pRemoteCode, (ulong){shellcodeSize}, $memoryPermission, out oldProtect);
+            {VirtualProtectEx}(hProcess, pRemoteCode, (ulong){shellcodeSize}, $perm, out oldProtect);
 """).substitute(perm=self.args['perm'])
         elif self.args['protect'] == 'NtProtectVirtualMemory':
             template += Template("""
