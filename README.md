@@ -123,6 +123,7 @@ pip install -r requirements.txt
 |:-------------:|:---------------:|:-----------:|
 | Delivery      | embedded        | Shellcode stored within the executable |
 |               | webdelivery     | Download string, raw bytes, or list from specified URL |
+|               | iconlsb         | Embed shellcode as LSB of icon file |
 | Pre-processor | mkpivm64        | Virtualize shellcode for obfuscation (requires template with RWX) by @D7EAD |
 |               | donut           | Convert executable to shellcode |
 |               | xorencrypt      | XOR encrypt shellcode with self-decrypting stub (requires RWX) |
