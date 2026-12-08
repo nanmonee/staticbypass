@@ -126,6 +126,7 @@ pip install -r requirements.txt
 |               | iconlsb         | Embed shellcode as LSB of icon file |
 | Pre-processor | mkpivm64        | Virtualize shellcode for obfuscation (requires template with RWX) by @D7EAD |
 |               | donut           | Convert executable to shellcode |
+|               | pe2shellcode    | Convert executable to shellcode |
 |               | xorencrypt      | XOR encrypt shellcode with self-decrypting stub (requires RWX) |
 |               | rotate          | Rotate shellcode with self-decoding stub (requires RWX) |
 |               | ARX             | XOR encrypt shellcode with ARX key generation |
@@ -194,6 +195,7 @@ pip install -r requirements.txt
 |               | regkey          | Retrieve shellcode from registry key |
 | Pre-processor | mkpivm64        | Virtualize shellcode for obfuscation (requires template with RWX) by @D7EAD |
 |               | donut           | Convert executable to shellcode |
+|               | pe2shellcode    | Convert executable to shellcode |
 |               | xorencrypt      | XOR encrypt shellcode with self-decrypting stub (requires RWX) |
 |               | rotate          | Rotate shellcode with self-decoding stub (requires RWX) |
 |               | NOPmask         | Payload encryption by @whoamiamleo |'
@@ -245,6 +247,7 @@ pip install -r requirements.txt
 |               | webdelivery     | Download string, raw bytes, or list from specified URL |
 | Pre-processor | mkpivm64        | Virtualize shellcode for obfuscation (requires template with RWX) by @D7EAD |
 |               | donut           | Convert executable to shellcode |
+|               | pe2shellcode    | Convert executable to shellcode |
 |               | xorencrypt      | XOR encrypt shellcode with self-decrypting stub (requires RWX) |
 |               | rotate          | Rotate shellcode with self-decoding stub (requires RWX) |
 |               | ARX             | XOR encrypt shellcode with ARX key generation |
@@ -288,6 +291,7 @@ pip install -r requirements.txt
 | Guardrails    | hostname        | Terminate execution depending on GetComputerNameA |
 | Pre-processor | mkpivm64        | Virtualize shellcode for obfuscation (requires template with RWX) by @D7EAD |
 |               | donut           | Convert executable to shellcode |
+|               | pe2shellcode    | Convert executable to shellcode |
 |               | xorencrypt      | XOR encrypt shellcode with self-decrypting stub (requires RWX) |
 |               | rotate          | Rotate shellcode with self-decoding stub (requires RWX) |
 |               | ARX             | XOR encrypt shellcode with ARX key generation |
@@ -330,6 +334,7 @@ pip install -r requirements.txt
 |               | webdelivery     | Download string, raw bytes, or list from specified URL |
 | Pre-processor | mkpivm64        | Virtualize shellcode for obfuscation (requires template with RWX) by @D7EAD |
 |               | donut           | Convert executable to shellcode |
+|               | pe2shellcode    | Convert executable to shellcode |
 |               | xorencrypt      | XOR encrypt shellcode with self-decrypting stub (requires RWX) |
 |               | rotate          | Rotate shellcode with self-decoding stub (requires RWX) |
 |               | ARX             | XOR encrypt shellcode with ARX key generation |
@@ -371,6 +376,7 @@ pip install -r requirements.txt
 |               | webdelivery     | Download string, raw bytes, or list from specified URL |
 | Pre-processor | mkpivm64        | Virtualize shellcode for obfuscation (requires template with RWX) by @D7EAD |
 |               | donut           | Convert executable to shellcode |
+|               | pe2shellcode    | Convert executable to shellcode |
 |               | xorencrypt      | XOR encrypt shellcode with self-decrypting stub (requires RWX) |
 |               | rotate          | Rotate shellcode with self-decoding stub (requires RWX) |
 |               | ARX             | XOR encrypt shellcode with ARX key generation |
@@ -409,6 +415,7 @@ pip install -r requirements.txt
 |               | webdelivery     | Download string, raw bytes, or list from specified URL |
 | Pre-processor | mkpivm64        | Virtualize shellcode for obfuscation (requires template with RWX) by @D7EAD |
 |               | donut           | Convert executable to shellcode |
+|               | pe2shellcode    | Convert executable to shellcode |
 |               | xorencrypt      | XOR encrypt shellcode with self-decrypting stub (requires RWX) |
 |               | rotate          | Rotate shellcode with self-decoding stub (requires RWX) |
 |               | ARX             | XOR encrypt shellcode with ARX key generation |
@@ -442,6 +449,7 @@ pip install -r requirements.txt
 |               | resource        | Stores shellcode as a resource file (handles large shellcodes) |
 | Pre-processor | mkpivm64        | Virtualize shellcode for obfuscation (requires template with RWX) by @D7EAD |
 |               | donut           | Convert executable to shellcode |
+|               | pe2shellcode    | Convert executable to shellcode |
 |               | xorencrypt      | XOR encrypt shellcode with self-decrypting stub (requires RWX) |
 |               | rotate          | Rotate shellcode with self-decoding stub (requires RWX) |
 |               | ARX             | XOR encrypt shellcode with ARX key generation |
@@ -475,6 +483,7 @@ pip install -r requirements.txt
 |               | webdelivery     | Download string, raw bytes, or list from specified URL |
 | Pre-processor | mkpivm64        | Virtualize shellcode for obfuscation (requires template with RWX) by @D7EAD |
 |               | donut           | Convert executable to shellcode |
+|               | pe2shellcode    | Convert executable to shellcode |
 |               | xorencrypt      | XOR encrypt shellcode with self-decrypting stub (requires RWX) |
 |               | rotate          | Rotate shellcode with self-decoding stub (requires RWX) |
 |               | ARX             | XOR encrypt shellcode with ARX key generation |
@@ -513,6 +522,7 @@ pip install -r requirements.txt
 |               | regkey          | Retrieve shellcode from registry key |
 | Pre-processor | mkpivm64        | Virtualize shellcode for obfuscation (requires template with RWX) by @D7EAD |
 |               | donut           | Convert executable to shellcode |
+|               | pe2shellcode    | Convert executable to shellcode |
 |               | xorencrypt      | XOR encrypt shellcode with self-decrypting stub (requires RWX) |
 |               | rotate          | Rotate shellcode with self-decoding stub (requires RWX) |
 |               | ARX             | XOR encrypt shellcode with ARX key generation |
@@ -553,6 +563,7 @@ pip install -r requirements.txt
 |               | embedtext       | Store shellcode string inside Word document |
 | Pre-processor | mkpivm64        | Virtualize shellcode for obfuscation (requires template with RWX) by @D7EAD |
 |               | donut           | Convert executable to shellcode |
+|               | pe2shellcode    | Convert executable to shellcode |
 |               | xorencrypt      | XOR encrypt shellcode with self-decrypting stub (requires RWX) |
 |               | rotate          | Rotate shellcode with self-decoding stub (requires RWX) |
 |               | ARX             | XOR encrypt shellcode with ARX key generation |
@@ -586,6 +597,7 @@ pip install -r requirements.txt
 | Delivery      | embedded        | Shellcode stored within the executable |
 | Pre-processor | mkpivm64        | Virtualize shellcode for obfuscation (requires template with RWX) by @D7EAD |
 |               | donut           | Convert executable to shellcode |
+|               | pe2shellcode    | Convert executable to shellcode |
 |               | xorencrypt      | XOR encrypt shellcode with self-decrypting stub (requires RWX) |
 |               | rotate          | Rotate shellcode with self-decoding stub (requires RWX) |
 |               | ARX             | XOR encrypt shellcode with ARX key generation |

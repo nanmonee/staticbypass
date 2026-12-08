@@ -51,7 +51,6 @@ def main() -> None:
             exit(0)
 
     shellcode = open(args.shellcode, 'rb').read()
-    shellcodeSize = len(shellcode)
 
     compilerOptions = []
     codeblocks = ''
@@ -86,6 +85,8 @@ def main() -> None:
             preprocessorItem, arguments = parse_module_args(preprocessor)
             preprocessorObject = load_module('common', 'preprocessors', preprocessorItem)(arguments)
             shellcode = preprocessorObject.apply(shellcode)
+
+    shellcodeSize = len(shellcode)
 
     if args.transformers:
         for transformer in args.transformers:
