@@ -52,6 +52,14 @@ def main() -> None:
 
     shellcode = open(args.shellcode, 'rb').read()
 
+    if args.preprocessors:
+        for preprocessor in args.preprocessors:
+            preprocessorItem, arguments = parse_module_args(preprocessor)
+            preprocessorObject = load_module('common', 'preprocessors', preprocessorItem)(arguments)
+            shellcode = preprocessorObject.apply(shellcode)
+
+    shellcodeSize = len(shellcode)
+
     compilerOptions = []
     codeblocks = ''
     if args.language == 'cs':
@@ -79,14 +87,6 @@ def main() -> None:
     elif args.language == 'lua':
         transformers = f'local shellcode = c.Array("c", 1, {shellcodeSize})({{shellcode}})'
     imports = []
-
-    if args.preprocessors:
-        for preprocessor in args.preprocessors:
-            preprocessorItem, arguments = parse_module_args(preprocessor)
-            preprocessorObject = load_module('common', 'preprocessors', preprocessorItem)(arguments)
-            shellcode = preprocessorObject.apply(shellcode)
-
-    shellcodeSize = len(shellcode)
 
     if args.transformers:
         for transformer in args.transformers:
