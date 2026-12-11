@@ -43,7 +43,7 @@ void ServiceControlHandler(DWORD control) {{
 
 {codeblocks}
 
-void runShellcode(){{
+int runShellcode(){{
 
 	{template}
 

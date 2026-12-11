@@ -48,7 +48,7 @@ class tp_timer:
     }}
             
     while (Process32Next(hProcSnap, &pe32)) {{
-        if (lstrcmpiA("$target", pe32.szExeFile) == 0) {{
+        if (lstrcmpi(TEXT("$target"), pe32.szExeFile) == 0) {{
                 PID = pe32.th32ProcessID;
                 break;
         }}
